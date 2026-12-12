@@ -1,3 +1,21 @@
+/*
+LUFS Loudness Monitor
+Copyright (C) 2026 Mikolaj0524 contact@host-it.space
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>
+*/
+
 #include "qt_utils.h"
 #include "metric.h"
 
@@ -37,7 +55,7 @@ QMainWindow* QtUtils::get_main_window()
     return static_cast<QMainWindow*>(obs_frontend_get_main_window());
 }
 
-QString QtUtils::format_stat_value_only(uint32_t stat, const SourceState& stats)
+QString QtUtils::format_stat_value(uint32_t stat, const SourceState& stats)
 {
     switch (stat) {
         case Stats::Rms:
@@ -91,9 +109,9 @@ RowWidgets QtUtils::make_row(QWidget* widget, int width, const QString& tooltip)
     if (!tooltip.isEmpty())
         row->setToolTip(tooltip);
 
-    auto* hbox = new QHBoxLayout(row);
-    hbox->setContentsMargins(0, 0, 0, 0);
-    hbox->setSpacing(2);
+    auto* box = new QHBoxLayout(row);
+    box->setContentsMargins(0, 0, 0, 0);
+    box->setSpacing(2);
 
     auto* key_label = new QLabel(row);
     key_label->setMinimumWidth(0);
@@ -109,15 +127,15 @@ RowWidgets QtUtils::make_row(QWidget* widget, int width, const QString& tooltip)
     val_label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     val_label->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
 
-    hbox->addWidget(key_label, 0);
-    hbox->addWidget(val_label, 1);
+    box->addWidget(key_label, 0);
+    box->addWidget(val_label, 1);
 
     return {row, key_label, val_label};
 }
 
 LineData QtUtils::format_stat(uint32_t stat, const SourceState& s)
 {
-    const QString val = format_stat_value_only(stat, s);
+    const QString val = format_stat_value(stat, s);
     const QString key = stat_key_name(stat);
 
     switch (stat) {
@@ -469,7 +487,7 @@ void QtUtils::update_card(CardWidgets& widget,
         LineData line = format_stat(bit, state);
 
         key_label->setText(stat_key_name(bit));
-        value_label->setText(format_stat_value_only(bit, state));
+        value_label->setText(format_stat_value(bit, state));
 
         if (key_label->styleSheet() != css_sub)
             key_label->setStyleSheet(css_sub);

@@ -6,7 +6,7 @@
 
 <br>
 
-![OBS Studio](https://img.shields.io/badge/OBS%20Studio-plugin-6256A5?style=flat-square&logo=obsstudio&logoColor=white)
+![OBS Third-Party Plugin](https://img.shields.io/badge/OBS%20Studio-third--party%20plugin-6256A5?style=flat-square&logo=obsstudio&logoColor=white)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![Qt 6](https://img.shields.io/badge/Qt-6-41CD52?style=flat-square&logo=qt&logoColor=white)
 ![CMake](https://img.shields.io/badge/CMake-build-064F8C?style=flat-square&logo=cmake&logoColor=white)
@@ -31,11 +31,13 @@
 
 ## ❓ About
 
-I just wanted to see how loud each source really is without leaving the mixer.<br>
-The plugin is adding cards to every audio source with its LUFS, peaks and a few other meters.<br>
+I created this plugin because I had trouble adjusting the volume of my sources using the default meters.
 
-A badge tells you at a glance whether a source is too quiet, fine or too loud.<br>
-If you'd rather not ride the fader yourself, turn on **AUTO**.
+The result is a card with LUFS and other meters under each channel.
+
+I also added an **AUTO** function that adjusts the fader automatically.
+
+There's also an easy-to-read badge that shows how loud the source really is:
 
 <br>
 
@@ -52,18 +54,24 @@ If you'd rather not ride the fader yourself, turn on **AUTO**.
 `⬜ MUTE` - Source is muted
 </p>
 
-<br><br>
+<br>
 
+> [!info]
+> **AI disclosure:** ChatGPT, Gemini and Claude were used while building this project.<br>
+> I used them when I was stuck on something and for debugging.<br>
+> Content of README.md was created using AI and then refactored by me.
+
+<br>
 <hr>
 <br>
 
 ## 🔰 Why C++ and not C
 
-OBS plugins are usually written in C. This one is in C++ because of the interface.
+Usually OBS plugins are written in C, but this one is written in C++ because it uses Qt for the UI.
 
-The cards are Qt widgets injected straight into the OBS mixer, and OBS is built on Qt, so C++ was the easy way to do it. Audio capture and the fader still use the normal libobs C API.
+The plugin injects the card directly into the mixer.
 
-Because the cards sit inside the OBS interface, a big OBS update could break them.
+It still uses the C API for audio.
 
 <br><br>
 
@@ -72,7 +80,7 @@ Because the cards sit inside the OBS interface, a big OBS update could break the
 
 ## 🚀 Usage
 
-Right-click on cards to choose which stats you want to see.
+Right-click a card to pick which stats you want to see.
 
 <img src="./preview/2.png" alt="Context menu" width="800">
 
@@ -168,7 +176,6 @@ Follow [Building](#️-building). The CMake build copies the file to the right f
 ### ✅ Check that it works
 
 The cards should show up in the Audio Mixer.<br>
-If they don't, look for `plugin loaded successfully` in the OBS log (**Help → Log Files**).
 
 <br>
 
@@ -231,8 +238,8 @@ Not tested.
 
 ## 📏 Accuracy
 
-Treat the numbers as a guide. There is no K-weighting or gating, and true peak is only estimated,<br>
-so this is not a certified BS.1770 / EBU R128 meter.
+Treat the numbers as a guide, not as exact values. Not everything is 100% accurate: there is no K-weighting or gating, true peak is only estimated,<br>
+and some other readings (LRA, noise floor, correlation) are approximations, so this is not a certified BS.1770 / EBU R128 meter.
 
 <br>
 
