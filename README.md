@@ -20,7 +20,7 @@
 
 <img src="./preview/1.png" alt="Mixer with LUFS cards" width="800">
 
-<br>
+<br><br>
 
 [❓About](#-about) · [🔰 Why C++](#-why-c-and-not-c) · [🚀 Usage](#-usage) · [📊 Stats](#-stats) · [💎 Screenshots](#-screenshots) · [📦 Installation](#-installation) · [🛠️ Building](#️-building) · [📏 Accuracy](#-accuracy) · [📄 License](#-license)
 
@@ -84,7 +84,7 @@ The loudness range is under **LUFS Target** in the same menu and is shared by al
 <br>
 <img src="./preview/3.png" alt="LUFS Faders dialog" width="340">
 
-<br>
+<br><br>
 
 | Usage | 🟨 Min | 🟩 Target | 🟥 Max |
 |:---:|:---:|:---:|:---:|
