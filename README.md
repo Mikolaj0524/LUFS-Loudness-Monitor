@@ -155,52 +155,54 @@ The loudness range is under **LUFS Target** in the same menu and is shared by al
 
 ## 📦 Installation
 
-Close OBS first, then pick one of the two ways.
+Close OBS Studio first, then either download a prebuilt release or build from source.
 
-### ⬇️ Option 1: download a release
+### ⬇️ Option 1: Download a release
 
-1. Open the [Releases](../../releases) page and download the file for your system.
-2. Copy it to the folder from the table below.
-3. Start OBS.
+Download the package for your system from the [Releases](../../releases) page:
 
-### 🛠️ Option 2: build it yourself
+#### Windows
 
-Follow [Building](#️-building). The CMake build copies the file to the right folder for you.
+- Download `lufs-loudness-monitor-X.X.X-windows-x64.zip`
+- Extract the archive.
+- Copy the `lufs-loudness-monitor` folder into `C:\ProgramData\obs-studio\plugins\` (or into `plugins\` in a portable OBS installation).
 
-### 📁 Where the file goes
+#### Linux
 
-| System | File | Folder |
-|:---:|:---:|:---|
-| Windows | `lufs-loudness-monitor.dll` | `C:\ProgramData\obs-studio\plugins\lufs-loudness-monitor\` |
-| Linux | `lufs-loudness-monitor.so` | `~/.config/obs-studio/plugins/lufs-loudness-monitor/bin/64bit/` |
+- Download `lufs-loudness-monitor-X.X.X-x86_64-linux-gnu.deb`
+- Install the package using: `sudo apt install ./lufs-loudness-monitor-X.X.X-x86_64-linux-gnu.deb`
 
-### ✅ Check that it works
+#### macOS
 
-The cards should show up in the Audio Mixer.<br>
+- Download `lufs-loudness-monitor-X.X.X-macos-universal.pkg`
+- Run the installer package (untested).
 
-<br>
+### 🛠️ Option 2: Build from source
 
-<hr>
-<br>
+Follow [Building](#️-building) below, then copy the built `lufs-loudness-monitor` folder into your OBS plugins directory:
+
+- **Windows:** `C:\ProgramData\obs-studio\plugins\` (or `plugins\` in a portable OBS installation)
+- **Linux:** `~/.config/obs-studio/plugins/`
+
+### ✅ Verify installation
+
+Open OBS Studio and check that the loudness meters appear in the **Audio Mixer**.
+
+---
 
 ## 🛠️ Building
 
-This is based on [obs-plugintemplate](https://github.com/obsproject/obs-plugintemplate), so the build uses CMake presets.<br>
-There is no default one, you have to pick it with `--preset`.
-<br>
+This plugin uses CMake presets (`--preset`). Run each preset on its matching operating system.
 
 | Preset | System | Generator |
-|:---:|:---:|:---:|
+| :--- | :--- | :--- |
 | `windows-x64` | Windows | Visual Studio 2022 |
 | `ubuntu-x86_64` | Linux | Ninja |
 | `macos` | macOS (untested) | Xcode |
 
-A preset only works on its own system. On any other one CMake says the preset is disabled.
-
 ### Windows
 
-**You need:** Visual Studio 2022 (with the C++ desktop workload) and CMake 3.28 or newer.
-</div>
+**Requirements:** Visual Studio 2022 (*Desktop development with C++* workload) and CMake 3.28+.
 
 ```powershell
 cmake --preset windows-x64

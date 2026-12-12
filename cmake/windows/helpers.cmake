@@ -31,10 +31,15 @@ function(set_target_properties_plugin target)
       DESTINATION "${target}"
       OPTIONAL
     )
-  elseif(UNIX AND NOT APPLE)
-    install(TARGETS ${target} RUNTIME DESTINATION "${target}/bin/64bit" LIBRARY DESTINATION "${target}/bin/64bit")
   else()
     install(TARGETS ${target} RUNTIME DESTINATION "${target}/bin/64bit" LIBRARY DESTINATION "${target}/bin/64bit")
+
+    install(
+      FILES "$<TARGET_PDB_FILE:${target}>"
+      CONFIGURATIONS RelWithDebInfo Debug Release
+      DESTINATION "${target}/bin/64bit"
+      OPTIONAL
+    )
   endif()
 
   if(TARGET plugin-support)
