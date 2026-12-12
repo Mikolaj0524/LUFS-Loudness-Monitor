@@ -203,6 +203,7 @@ This plugin uses CMake presets (`--preset`). Run each preset on its matching ope
 ### Windows
 
 **Requirements:** Visual Studio 2022 (*Desktop development with C++* workload) and CMake 3.28+.
+</div>
 
 ```powershell
 cmake --preset windows-x64
