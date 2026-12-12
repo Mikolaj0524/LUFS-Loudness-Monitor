@@ -56,9 +56,10 @@ There's also an easy-to-read badge that shows how loud the source really is:
 
 <br>
 
-> [!info]
-> **AI disclosure:** ChatGPT, Gemini and Claude were used while building this project.<br>
-> I used them when I was stuck on something and for debugging.<br>
+> **AI disclosure:** ChatGPT, Gemini and Claude were used while building this project.
+>
+> I used them when I was stuck on something and for debugging.
+>
 > Content of README.md was created using AI and then refactored by me.
 
 <br>
@@ -199,11 +200,13 @@ A preset only works on its own system. On any other one CMake says the preset is
 ### Windows
 
 **You need:** Visual Studio 2022 (with the C++ desktop workload) and CMake 3.28 or newer.
+</div>
 
 ```powershell
 cmake --preset windows-x64
 cmake --build --preset windows-x64
 ```
+<div align="center">
 
 The first configure downloads the OBS and Qt dependencies, so it takes a while.<br>
 The DLL ends up in `build_x64\RelWithDebInfo\`.
@@ -211,19 +214,23 @@ The DLL ends up in `build_x64\RelWithDebInfo\`.
 ### Linux (Ubuntu 24.04)
 
 **Install the dependencies:**
+</div>
 
 ```bash
 sudo add-apt-repository ppa:obsproject/obs-studio
 sudo apt install build-essential cmake ninja-build pkg-config obs-studio \
 qt6-base-dev qt6-base-private-dev libsimde-dev
 ```
+<div align="center">
 
 **Then build:**
+</div>
 
 ```bash
 cmake --preset ubuntu-x86_64
 cmake --build --preset ubuntu-x86_64
 ```
+<div align="center">
 
 The `.so` ends up in `build_x86_64/`.
 
