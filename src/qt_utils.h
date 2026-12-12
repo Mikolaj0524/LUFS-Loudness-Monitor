@@ -19,32 +19,62 @@
 #include <mutex>
 #include <string>
 
-
 namespace QtUtils {
-	inline std::map<const QFrame*, QLabel*> lufs_val_labels;
-	inline std::map<const QFrame*, std::array<QLabel*, Stats::count>> stat_val_labels;
+    inline std::map<const QFrame*, QLabel*> lufs_val_labels;
+    inline std::map<const QFrame*, std::array<QLabel*, Stats::count>> stat_val_labels;
 
-	QMainWindow* get_main_window();
+    QMainWindow* get_main_window();
 
-	QString stat_tooltip(uint32_t stat);
-	QString stat_key_name(uint32_t stat);
+    QString stat_tooltip(uint32_t stat);
+    QString stat_key_name(uint32_t stat);
 
-	QString apply_label_style(const QString& color, bool bold = false);
-	LineData format_stat(uint32_t stat, const SourceState &s);
-	void bind_context_menu(QFrame* card, const CardOptions& options);
-	RowWidgets make_row(QWidget* widget, int width, const QString &tooltip = QString());
-	QString format_stat_value_only(uint32_t stat, const SourceState &state);
+    QString apply_label_style(const QString& color, bool bold = false);
+    LineData format_stat(uint32_t stat, const SourceState& s);
+    void bind_context_menu(QFrame* card, const CardOptions& options);
+    RowWidgets make_row(QWidget* widget, int width, const QString& tooltip = QString());
+    QString format_stat_value_only(uint32_t stat, const SourceState& state);
 
-	void init_dock(QPointer<QWidget>& dock, QPointer<QVBoxLayout>& layout);
-	void clear_layout(QLayout* layout);
+    void init_dock(QPointer<QWidget>& dock, QPointer<QVBoxLayout>& layout);
+    void clear_layout(QLayout* layout);
 
-	void attach_card(QWidget* widget, std::string& name, QString& source, SourceState& state, LevelResponse& result, CardOptions& options, std::mutex& mutex_cards, std::map<std::string, CardWidgets>& mixer_cards, std::map<std::string, CardWidgets>& fallback_cards);
-	void update_dock_card(QVBoxLayout* layout, std::string& name, QString& source, SourceState& state, LevelResponse &result, CardOptions& options, std::mutex& mutex_cards, std::map<std::string, CardWidgets>& mixer_cards, std::map<std::string, CardWidgets>& fallback_cards);
-	void build_card(QFrame* card, CardWidgets& widget, std::string& name, int width, bool vertical, CardOptions& options);
-	void update_card(CardWidgets& widget, SourceState& state, QString& source, LevelResponse& result, int width, bool vertical, std::string& name, CardOptions& options);
+    void attach_card(QWidget* widget,
+                     std::string& name,
+                     QString& source,
+                     SourceState& state,
+                     LevelResponse& result,
+                     CardOptions& options,
+                     std::mutex& mutex_cards,
+                     std::map<std::string, CardWidgets>& mixer_cards,
+                     std::map<std::string, CardWidgets>& fallback_cards);
 
-	bool is_vertical(QWidget* widget);
-	int calc_width(QWidget* widget, bool vertical);
-	void configure_label(QLabel* label, int width);
-	
+    void update_dock_card(QVBoxLayout* layout,
+                          std::string& name,
+                          QString& source,
+                          SourceState& state,
+                          LevelResponse& result,
+                          CardOptions& options,
+                          std::mutex& mutex_cards,
+                          std::map<std::string, CardWidgets>& mixer_cards,
+                          std::map<std::string, CardWidgets>& fallback_cards);
+
+    void build_card(QFrame* card,
+                    CardWidgets& widget,
+                    std::string& name,
+                    int width,
+                    bool vertical,
+                    CardOptions& options);
+
+    void update_card(CardWidgets& widget,
+                     SourceState& state,
+                     QString& source,
+                     LevelResponse& result,
+                     int width,
+                     bool vertical,
+                     std::string& name,
+                     CardOptions& options);
+
+    bool is_vertical(QWidget* widget);
+    int calc_width(QWidget* widget, bool vertical);
+    void configure_label(QLabel* label, int width);
+
 }

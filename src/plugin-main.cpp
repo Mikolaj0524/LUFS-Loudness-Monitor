@@ -16,7 +16,6 @@ You should have received a copy of the GNU General Public License along
 with this program. If not, see <https://www.gnu.org/licenses/>
 */
 
-
 #define DISPLAY_NAME "LUFS Loudness Monitor"
 
 #include "controller.h"
@@ -29,37 +28,38 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 OBS_DECLARE_MODULE()
 OBS_MODULE_USE_DEFAULT_LOCALE(PLUGIN_NAME, "en-US")
 
-MODULE_EXPORT const char* obs_module_name(){
-	return DISPLAY_NAME;
+MODULE_EXPORT const char* obs_module_name()
+{
+    return DISPLAY_NAME;
 }
 
-MODULE_EXPORT const char* obs_module_description(){
-	return DISPLAY_NAME; 
+MODULE_EXPORT const char* obs_module_description()
+{
+    return DISPLAY_NAME;
 }
 
 Controller* controller = nullptr;
 
 bool obs_module_load()
 {
-	if (!QApplication::instance()){
-		obs_log(LOG_WARNING, "QApplication instance can not be null");
-		return false;
-	}
+    if (!QApplication::instance()) {
+        obs_log(LOG_WARNING, "QApplication instance can not be null");
+        return false;
+    }
 
-	controller = new Controller();
+    controller = new Controller();
 
-	obs_log(LOG_INFO, "plugin loaded successfully (version %s)", PLUGIN_VERSION);
+    obs_log(LOG_INFO, "plugin loaded successfully (version %s)", PLUGIN_VERSION);
 
-	return true;
+    return true;
 }
 
 void obs_module_unload()
 {
-	if (controller) {
-		delete controller;
-		controller = nullptr;
-	}
+    if (controller) {
+        delete controller;
+        controller = nullptr;
+    }
 
-	obs_log(LOG_INFO, "plugin unloaded");
+    obs_log(LOG_INFO, "plugin unloaded");
 }
-

@@ -17,12 +17,13 @@ include(helpers)
 
 add_library(${CMAKE_PROJECT_NAME} MODULE)
 
-target_sources(${CMAKE_PROJECT_NAME} PRIVATE 
-  src/plugin-main.cpp
-  src/controller.cpp
-  src/metric.cpp
-  src/obs_utils.cpp
-  src/qt_utils.cpp
+target_sources(
+  ${CMAKE_PROJECT_NAME}
+  PRIVATE src/plugin-main.cpp
+          src/controller.cpp
+          src/metric.cpp
+          src/obs_utils.cpp
+          src/qt_utils.cpp
 )
 
 find_package(libobs REQUIRED)
@@ -49,46 +50,43 @@ endif()
 set_target_properties_plugin(${CMAKE_PROJECT_NAME} PROPERTIES OUTPUT_NAME ${_name})
 
 if(true)
-    if(WIN32)
-        file(TO_CMAKE_PATH "C:/ProgramData/obs-studio/plugins/${_name}" OBS_PLUGIN_BIN_DIR)
+  if(WIN32)
+    file(TO_CMAKE_PATH "C:/ProgramData/obs-studio/plugins/${_name}" OBS_PLUGIN_BIN_DIR)
 
-        add_custom_command(
-          TARGET ${CMAKE_PROJECT_NAME}
-          POST_BUILD
-          COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_PLUGIN_BIN_DIR}"
-          COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-                  "$<TARGET_FILE:${CMAKE_PROJECT_NAME}>"
-                  "${OBS_PLUGIN_BIN_DIR}/$<TARGET_FILE_NAME:${CMAKE_PROJECT_NAME}>"
-          COMMENT "Copying $<TARGET_FILE_NAME:${CMAKE_PROJECT_NAME}> to ${OBS_PLUGIN_BIN_DIR}"
-          VERBATIM
-        )
-    endif()
+    add_custom_command(
+      TARGET ${CMAKE_PROJECT_NAME}
+      POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_PLUGIN_BIN_DIR}"
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:${CMAKE_PROJECT_NAME}>"
+              "${OBS_PLUGIN_BIN_DIR}/$<TARGET_FILE_NAME:${CMAKE_PROJECT_NAME}>"
+      COMMENT "Copying $<TARGET_FILE_NAME:${CMAKE_PROJECT_NAME}> to ${OBS_PLUGIN_BIN_DIR}"
+      VERBATIM
+    )
+  endif()
 
-    if(UNIX AND NOT APPLE)
-      set(OBS_PLUGIN_SLUG "lufs-loudness-monitor")
-      set(OBS_PLUGIN_DIR "$ENV{HOME}/.config/obs-studio/plugins/${OBS_PLUGIN_SLUG}")
-      set(OBS_PLUGIN_BIN_DIR "${OBS_PLUGIN_DIR}/bin/64bit")
+  if(UNIX AND NOT APPLE)
+    set(OBS_PLUGIN_SLUG "${_name}")
+    set(OBS_PLUGIN_DIR "$ENV{HOME}/.config/obs-studio/plugins/${OBS_PLUGIN_SLUG}")
+    set(OBS_PLUGIN_BIN_DIR "${OBS_PLUGIN_DIR}/bin/64bit")
 
+    add_custom_command(
+      TARGET ${CMAKE_PROJECT_NAME}
+      POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_PLUGIN_BIN_DIR}"
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:${CMAKE_PROJECT_NAME}>"
+              "${OBS_PLUGIN_BIN_DIR}/$<TARGET_FILE_NAME:${CMAKE_PROJECT_NAME}>"
+      COMMENT "Copying $<TARGET_FILE_NAME:${CMAKE_PROJECT_NAME}> to ${OBS_PLUGIN_BIN_DIR}"
+      VERBATIM
+    )
+
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/data")
       add_custom_command(
         TARGET ${CMAKE_PROJECT_NAME}
         POST_BUILD
-        COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_PLUGIN_BIN_DIR}"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-                "$<TARGET_FILE:${CMAKE_PROJECT_NAME}>"
-                "${OBS_PLUGIN_BIN_DIR}/$<TARGET_FILE_NAME:${CMAKE_PROJECT_NAME}>"
-        COMMENT "Copying $<TARGET_FILE_NAME:${CMAKE_PROJECT_NAME}> to ${OBS_PLUGIN_BIN_DIR}"
+        COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/data"
+                "${OBS_PLUGIN_DIR}/data"
         VERBATIM
       )
-
-      if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/data")
-        add_custom_command(
-          TARGET ${CMAKE_PROJECT_NAME}
-          POST_BUILD
-          COMMAND "${CMAKE_COMMAND}" -E copy_directory
-                  "${CMAKE_CURRENT_SOURCE_DIR}/data"
-                  "${OBS_PLUGIN_DIR}/data"
-          VERBATIM
-        )
-      endif()
     endif()
+  endif()
 endif()

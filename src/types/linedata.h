@@ -3,6 +3,6 @@
 #include <QString>
 
 struct LineData {
-	QString text;
-	const QString* css;
+    QString text;
+    const QString* css;
 };
